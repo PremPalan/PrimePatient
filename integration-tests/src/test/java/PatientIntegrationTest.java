@@ -7,19 +7,21 @@ import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.notNullValue;
 
 public class PatientIntegrationTest {
+    private static final String TEST_PASSWORD = System.getenv().getOrDefault("TEST_USER_PASSWORD", "password123");
+
     @BeforeAll
     static void setUp() {
-        RestAssured.baseURI = "http://localhost:4004";
+        RestAssured.baseURI = System.getenv().getOrDefault("GATEWAY_URL", "http://localhost:4004");
     }
 
     @Test
     public void shouldReturnPatientsWithValidToken() {
-        String loginPayload = """
+        String loginPayload = String.format("""
                     {
                         "email" : "testuser@test.com",
-                        "password" : "password123"
+                        "password" : "%s"
                     }
-                """;
+                """, TEST_PASSWORD);
 
         String token = given()
                 .contentType("application/json")

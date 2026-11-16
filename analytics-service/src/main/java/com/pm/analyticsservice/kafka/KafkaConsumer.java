@@ -19,7 +19,7 @@ public class KafkaConsumer {
 
             // business logic
 
-            log.info("Received Patient Event: [PatientId={}, PatientNAme={}, PatientEmail={}]",
+            log.info("Received Patient Event: [PatientId={}, PatientName={}, PatientEmail={}]",
                     patientEvent.getPatientId(), patientEvent.getName(), patientEvent.getEmail());
 
         } catch (InvalidProtocolBufferException e) {
